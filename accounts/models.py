@@ -22,6 +22,12 @@ class Profile(models.Model):
     def __str__(self):
         return self.user.username
 
+    def level(self):
+        return self.xp // 100 + 1
+
+    def level_progress(self):
+        return self.xp % 100
+
 
 @receiver(post_save, sender=User)
 def create_profile(sender, instance, created, **kwargs):

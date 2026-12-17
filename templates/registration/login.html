@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="auth-card">
+    <h2>Вход</h2>
+    <form method="post">
+        {% csrf_token %}
+        <p>
+            <label for="id_username">Имя пользователя:</label>
+            {{ form.username }}
+        </p>
+        <p>
+            <label for="id_password">Пароль:</label>
+            {{ form.password }}
+        </p>
+
+        {% if form.errors %}
+            <p class="text-danger">Неверный логин или пароль</p>
+        {% endif %}
+
+        <button type="submit" class="btn btn-primary w-100">Войти</button>
+    </form>
+    <p class="mt-3">Нет аккаунта? <a href="{% url 'register' %}">Регистрация</a></p>
+</div>
+{% endblock %}
