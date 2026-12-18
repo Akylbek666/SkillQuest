@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="form-card">
+    <h2>Новый навык</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary w-100">Сохранить</button>
+    </form>
+    <a href="{% url 'skill_list' %}" class="d-block mt-3">← Назад</a>
+</div>
+{% endblock %}

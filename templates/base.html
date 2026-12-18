@@ -14,7 +14,8 @@
             <a class="navbar-brand fw-bold" href="{% url 'home' %}">⚔️ SkillQuest</a>
             <div>
                 {% if user.is_authenticated %}
-                <a href="{% url 'dashboard' %}" class="me-3">Кабинет</a>
+                    <a href="{% url 'dashboard' %}" class="me-3">Кабинет</a>
+                    <a href="{% url 'skill_list' %}" class="me-3">Мои навыки</a>
                     <span class="me-2">{{ user.username }}</span>
                     <form method="post" action="{% url 'logout' %}" class="d-inline">
                         {% csrf_token %}
