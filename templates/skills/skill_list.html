@@ -10,7 +10,7 @@
     {% for skill in skills %}
         <div class="col-md-4 mb-3">
             <div class="card-box">
-                <h4>{{ skill.name }}</h4>
+                <h4><a href="{% url 'skill_detail' skill.pk %}">{{ skill.name }}</a></h4>
                 <p class="text-muted">{{ skill.get_category_display }}</p>
                 <p>{{ skill.description }}</p>
             </div>

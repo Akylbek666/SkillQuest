@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<a href="{% url 'skill_detail' goal.skill.pk %}">← {{ goal.skill.name }}</a>
+
+<div class="card-box mt-3 mb-4">
+    <h2>{{ goal.title }}</h2>
+    <p class="text-muted">
+        {{ goal.get_status_display }}
+        {% if goal.deadline %} · до {{ goal.deadline }}{% endif %}
+    </p>
+    <p>{{ goal.description }}</p>
+</div>
+
+<h4>Задания</h4>
+{% for task in tasks %}
+    <div class="card-box mb-2 d-flex justify-content-between align-items-center">
+        <div>
+            {% if task.is_completed %}
+                ✅ <s>{{ task.title }}</s>
+            {% else %}
+                ⬜ {{ task.title }}
+            {% endif %}
+            <span class="text-muted">· {{ task.xp_reward }} XP</span>
+        </div>
+        <form method="post" action="{% url 'task_toggle' task.pk %}">
+            {% csrf_token %}
+            {% if task.is_completed %}
+                <button type="submit" class="btn btn-outline-secondary btn-sm">Отменить</button>
+            {% else %}
+                <button type="submit" class="btn btn-success btn-sm">Выполнить</button>
+            {% endif %}
+        </form>
+    </div>
+{% empty %}
+    <p class="text-muted">Заданий пока нет.</p>
+{% endfor %}
+
+<div class="card-box mt-4">
+    <h5>Новое задание</h5>
+    <form method="post" action="{% url 'task_create' goal.pk %}" class="task-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary">Добавить</button>
+    </form>
+</div>
+{% endblock %}

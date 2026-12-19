@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<a href="{% url 'skill_list' %}">← Мои навыки</a>
+
+<div class="card-box mt-3 mb-4">
+    <div class="d-flex justify-content-between align-items-start">
+        <div>
+            <h2>{{ skill.name }}</h2>
+            <p class="text-muted">{{ skill.get_category_display }}</p>
+        </div>
+        <div>
+            <a href="{% url 'skill_edit' skill.pk %}" class="btn btn-outline-secondary btn-sm">Изменить</a>
+            <a href="{% url 'skill_delete' skill.pk %}" class="btn btn-outline-danger btn-sm">Удалить</a>
+        </div>
+    </div>
+    <p>{{ skill.description }}</p>
+</div>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4>Цели</h4>
+    <a href="{% url 'goal_create' skill.pk %}" class="btn btn-primary btn-sm">+ Добавить цель</a>
+</div>
+
+{% for goal in goals %}
+    <div class="card-box mb-2">
+        <h5><a href="{% url 'goal_detail' goal.pk %}">{{ goal.title }}</a></h5>
+        <p class="text-muted mb-0">
+            {{ goal.get_status_display }}
+            {% if goal.deadline %} · до {{ goal.deadline }}{% endif %}
+        </p>
+    </div>
+{% empty %}
+    <p class="text-muted">Целей пока нет.</p>
+{% endfor %}
+{% endblock %}

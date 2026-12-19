@@ -1,7 +1,8 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
-from .models import Skill
-from .forms import SkillForm
+from .models import Skill, Goal, Task
+from .forms import SkillForm, GoalForm, TaskForm
+
 
 # Create your views here.
 
@@ -22,4 +23,78 @@ def skill_create(request):
             return redirect('skill_list')
     else:
         form = SkillForm()
-    return render(request, 'skills/skill_form.html', {'form': form})
+    return render(request, 'skills/skill_form.html', {'form': form, 'title': 'Новый навык'})
+
+
+@login_required
+def skill_detail(request, pk):
+    skill = get_object_or_404(Skill, pk=pk, user=request.user)
+    goals = skill.goal_set.all()
+    return render(request, 'skills/skill_detail.html', {'skill': skill, 'goals': goals})
+
+
+@login_required
+def skill_edit(request, pk):
+    skill = get_object_or_404(Skill, pk=pk, user=request.user)
+    if request.method == 'POST':
+        form = SkillForm(request.POST, instance=skill)
+        if form.is_valid():
+            form.save()
+            return redirect('skill_detail', pk=skill.pk)
+    else:
+        form = SkillForm(instance=skill)
+    return render(request, 'skills/skill_form.html', {'form': form, 'title': 'Изменить навык'})
+
+
+@login_required
+def skill_delete(request, pk):
+    skill = get_object_or_404(Skill, pk=pk, user=request.user)
+    if request.method == 'POST':
+        skill.delete()
+        return redirect('skill_list')
+    return render(request, 'skills/skill_confirm_delete.html', {'skill': skill})
+
+
+@login_required
+def goal_create(request, skill_pk):
+    skill = get_object_or_404(Skill, pk=skill_pk, user=request.user)
+    if request.method == 'POST':
+        form = GoalForm(request.POST)
+        if form.is_valid():
+            goal = form.save(commit=False)
+            goal.skill = skill
+            goal.save()
+            return redirect('skill_detail', pk=skill.pk)
+    else:
+        form = GoalForm()
+    return render(request, 'skills/skill_form.html', {'form': form, 'title': 'Новая цель'})
+
+
+@login_required
+def goal_detail(request, pk):
+    goal = get_object_or_404(Goal, pk=pk, skill__user=request.user)
+    tasks = goal.task_set.all()
+    return render(request, 'skills/goal_detail.html', {'goal': goal, 'tasks': tasks, 'form': TaskForm()})
+
+
+@login_required
+def task_create(request, goal_pk):
+    goal = get_object_or_404(Goal, pk=goal_pk, skill__user=request.user)
+    if request.method == 'POST':
+        form = TaskForm(request.POST)
+        if form.is_valid():
+            task = form.save(commit=False)
+            task.goal = goal
+            task.save()
+    return redirect('goal_detail', pk=goal.pk)
+
+
+@login_required
+def task_toggle(request, pk):
+    task = get_object_or_404(Task, pk=pk, goal__skill__user=request.user)
+    if request.method == 'POST':
+        if task.is_completed:
+            task.uncomplete()
+        else:
+            task.complete()
+    return redirect('goal_detail', pk=task.goal.pk)

@@ -1,3 +1,5 @@
+from django.utils import timezone
+from accounts.models import Profile
 from django.db import models
 from django.contrib.auth.models import User
 
@@ -50,3 +52,26 @@ class Task(models.Model):
 
     def __str__(self):
         return self.title
+
+
+    def complete(self):
+        if self.is_completed:
+            return
+        self.is_completed = True
+        self.completed_at = timezone.now()
+        self.save()
+
+        profile, created = Profile.objects.get_or_create(user=self.goal.skill.user)
+        profile.xp += self.xp_reward
+        profile.save()
+
+    def uncomplete(self):
+        if not self.is_completed:
+            return
+        self.is_completed = False
+        self.completed_at = None
+        self.save()
+
+        profile, created = Profile.objects.get_or_create(user=self.goal.skill.user)
+        profile.xp = max(profile.xp - self.xp_reward, 0)
+        profile.save()
