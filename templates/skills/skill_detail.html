@@ -26,9 +26,17 @@
     <div class="card-box mb-2">
         <h5><a href="{% url 'goal_detail' goal.pk %}">{{ goal.title }}</a></h5>
         <p class="text-muted mb-0">
-            {{ goal.get_status_display }}
+            {% if goal.status == 'completed' %}
+                <span class="badge bg-success">Завершена</span>
+            {% else %}
+                {{ goal.get_status_display }}
+            {% endif %}
+            · {{ goal.done_count }} из {{ goal.total_count }} заданий
             {% if goal.deadline %} · до {{ goal.deadline }}{% endif %}
         </p>
+        <div class="progress mt-2" style="height: 6px;">
+            <div class="progress-bar bg-success" style="width: {{ goal.progress }}%"></div>
+        </div>
     </div>
 {% empty %}
     <p class="text-muted">Целей пока нет.</p>

@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 class="mb-4">Достижения</h2>
+
+<div class="row">
+    {% for a in achievements %}
+        <div class="col-md-3 mb-3">
+            {% if a.title in earned_titles %}
+                <div class="card-box text-center">
+            {% else %}
+                <div class="card-box text-center locked">
+            {% endif %}
+                <div class="achievement-icon">{{ a.icon }}</div>
+                <h5 class="mt-2">{{ a.title }}</h5>
+                <p class="text-muted mb-0">{{ a.description }}</p>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

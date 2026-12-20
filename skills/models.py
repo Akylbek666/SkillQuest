@@ -1,3 +1,4 @@
+from achievements.utils import check_achievements
 from django.utils import timezone
 from accounts.models import Profile
 from django.db import models
@@ -40,6 +41,27 @@ class Goal(models.Model):
 
     def __str__(self):
         return self.title
+    
+    def total_count(self):
+        return self.task_set.count()
+
+    def done_count(self):
+        return self.task_set.filter(is_completed=True).count()
+
+    def progress(self):
+        if self.total_count() == 0:
+            return 0
+        return self.done_count() * 100 // self.total_count()
+
+    def update_status(self):
+        if self.status == 'paused':
+            return
+        if self.total_count() > 0 and self.done_count() == self.total_count():
+            self.status = 'completed'
+        else:
+            self.status = 'active'
+        self.save()
+
 
 
 class Task(models.Model):
@@ -56,7 +78,7 @@ class Task(models.Model):
 
     def complete(self):
         if self.is_completed:
-            return
+            return []
         self.is_completed = True
         self.completed_at = timezone.now()
         self.save()
@@ -64,6 +86,9 @@ class Task(models.Model):
         profile, created = Profile.objects.get_or_create(user=self.goal.skill.user)
         profile.xp += self.xp_reward
         profile.save()
+
+        tasks_done = Task.objects.filter(goal__skill__user=profile.user, is_completed=True).count()
+        return check_achievements(profile.user, profile.xp, tasks_done)
 
     def uncomplete(self):
         if not self.is_completed:

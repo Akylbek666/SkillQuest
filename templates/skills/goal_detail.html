@@ -10,6 +10,10 @@
         {% if goal.deadline %} · до {{ goal.deadline }}{% endif %}
     </p>
     <p>{{ goal.description }}</p>
+    <p class="mb-1">Выполнено {{ goal.done_count }} из {{ goal.total_count }}</p>
+    <div class="progress">
+    <div class="progress-bar bg-success" style="width: {{ goal.progress }}%"></div>
+    </div>
 </div>
 
 <h4>Задания</h4>

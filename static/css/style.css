@@ -53,9 +53,27 @@ a:hover {
 }
 
 
+
 .task-form input {
     width: 100%;
     padding: 8px;
     border: 1px solid #ccc;
     border-radius: 6px;
+}
+
+
+
+.achievement-icon {
+    font-size: 40px;
+}
+
+.locked {
+    opacity: 0.4;
+}
+
+
+
+.alert-error {
+    background-color: #f8d7da;
+    color: #842029;
 }

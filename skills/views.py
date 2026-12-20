@@ -1,3 +1,5 @@
+from django.contrib import messages
+from accounts.models import Profile
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from .models import Skill, Goal, Task
@@ -86,6 +88,10 @@ def task_create(request, goal_pk):
             task = form.save(commit=False)
             task.goal = goal
             task.save()
+            goal.update_status()
+            messages.success(request, 'Задание добавлено')
+        else:
+            messages.error(request, 'Проверь задание: XP должен быть от 1 до 50')
     return redirect('goal_detail', pk=goal.pk)
 
 
@@ -93,8 +99,22 @@ def task_create(request, goal_pk):
 def task_toggle(request, pk):
     task = get_object_or_404(Task, pk=pk, goal__skill__user=request.user)
     if request.method == 'POST':
+        profile, created = Profile.objects.get_or_create(user=request.user)
+        old_level = profile.level()
+
         if task.is_completed:
             task.uncomplete()
+            messages.info(request, f'Выполнение отменено. −{task.xp_reward} XP')
         else:
-            task.complete()
+            new_achievements = task.complete()
+            messages.success(request, f'✅ Задание выполнено! +{task.xp_reward} XP')
+            for a in new_achievements:
+                messages.success(request, f'🏅 Новое достижение: {a["icon"]} {a["title"]}')
+
+        task.goal.update_status()
+
+        profile.refresh_from_db()
+        if profile.level() > old_level:
+            messages.success(request, f'🎉 Новый уровень: {profile.level()}!')
+
     return redirect('goal_detail', pk=task.goal.pk)

@@ -22,4 +22,5 @@ urlpatterns = [
     path('accounts/', include('django.contrib.auth.urls')),
     path('', include('accounts.urls')),
     path('skills/', include('skills.urls')),
+    path('achievements/', include('achievements.urls')),
 ]
