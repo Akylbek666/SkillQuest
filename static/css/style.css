@@ -80,19 +80,54 @@ a:hover {
 
 
 
-.avatar-circle {
-    width: 100px;
-    height: 100px;
-    margin: 0 auto;
-    border-radius: 50%;
-    background: #eef2ff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 50px;
-}
+
 
 .coins {
     font-size: 16px;
     color: #b45309;
 }
+
+
+
+.character {
+    width: 180px;
+    height: auto;
+}
+
+.skin { fill: #F2C6A0; }
+.hair { fill: #6B4226; }
+
+.top { fill: #CBD5E1; }
+.top-tshirt { fill: #378ADD; }
+.top-shirt { fill: #F5F5F5; }
+.top-blouse { fill: #ED93B1; }
+.top-jacket { fill: #3B6D11; }
+
+.bottom { fill: #64748B; }
+.bottom-jeans { fill: #185FA5; }
+.bottom-shorts { fill: #BA7517; }
+.bottom-skirt { fill: #7F77DD; }
+.bottom-dress { fill: #D4537E; }
+
+.shoe { fill: #475569; }
+.shoe-sneakers { fill: #F5F5F5; stroke: #878787; stroke-width: 0.5; }
+.shoe-boots { fill: #633806; }
+.shoe-heels { fill: #A32D2D; }
+
+.costume-ninja .top,
+.costume-ninja .bottom,
+.costume-ninja .shoe { fill: #2C2C2C; }
+
+.costume-hero .top,
+.costume-hero .bottom { fill: #185FA5; }
+.costume-hero .shoe { fill: #A32D2D; }
+.cape { fill: #E24B4A; }
+
+.costume-astro .top,
+.costume-astro .bottom { fill: #EFEFEF; }
+.costume-astro .shoe { fill: #B3B3B3; }
+
+.costume-fairy .top,
+.costume-fairy .bottom { fill: #9FE1CB; }
+.dress-fairy { fill: #9FE1CB; }
+.wing { fill: #E1F5EE; stroke: #5DCAA5; }

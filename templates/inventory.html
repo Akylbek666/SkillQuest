@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 class="mb-4">Инвентарь</h2>
+
+<div class="row mb-4">
+    <div class="col-md-4 mb-3">
+        <div class="card-box text-center h-100">
+            {% include 'character.html' with look=profile.look %}
+            <form method="post" action="{% url 'set_avatar' %}" class="d-flex justify-content-center gap-2 mt-3">
+                {% csrf_token %}
+                {% for value, name in avatars %}
+                    {% if profile.avatar == value %}
+                        <button type="submit" name="avatar" value="{{ value }}" class="btn btn-primary btn-sm">{{ name }}</button>
+                    {% else %}
+                        <button type="submit" name="avatar" value="{{ value }}" class="btn btn-outline-secondary btn-sm">{{ name }}</button>
+                    {% endif %}
+                {% endfor %}
+            </form>
+        </div>
+    </div>
+
+    <div class="col-md-8">
+        <h5 class="mb-3">Мои вещи</h5>
+        <div class="row">
+            {% for ui in user_items %}
+                <div class="col-6 col-md-4 mb-3">
+                    <div class="card-box text-center">
+                        <div class="achievement-icon">{{ ui.item.icon }}</div>
+                        <h6 class="mt-2">{{ ui.item.name }}</h6>
+                        <p class="text-muted">{{ ui.item.get_slot_display }}</p>
+                        <form method="post" action="{% url 'equip_item' ui.pk %}">
+                            {% csrf_token %}
+                            {% if ui.is_equipped %}
+                                <button type="submit" class="btn btn-success btn-sm w-100">Надето ✓</button>
+                            {% else %}
+                                <button type="submit" class="btn btn-outline-primary btn-sm w-100">Надеть</button>
+                            {% endif %}
+                        </form>
+                    </div>
+                </div>
+            {% empty %}
+                <p class="text-muted">Пока пусто. Загляни в <a href="{% url 'shop' %}">магазин</a>!</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

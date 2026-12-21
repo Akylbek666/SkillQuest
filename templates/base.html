@@ -17,6 +17,7 @@
                     <a href="{% url 'dashboard' %}" class="me-3">Кабинет</a>
                     <a href="{% url 'skill_list' %}" class="me-3">Мои навыки</a>
                     <a href="{% url 'achievement_list' %}" class="me-3">Достижения</a>
+                    <a href="{% url 'shop' %}" class="me-3">Магазин</a>
                     <span class="me-3">🪙 {{ user.profile.coins }}</span>
                     <span class="me-2">{{ user.username }}</span>
                     <form method="post" action="{% url 'logout' %}" class="d-inline">
