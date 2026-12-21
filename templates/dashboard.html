@@ -3,15 +3,38 @@
 {% block content %}
 <h2 class="mb-4">Привет, {{ user.username }}!</h2>
 
-<div class="card-box mb-4">
-    <div class="d-flex justify-content-between">
-        <h4>Уровень {{ profile.level }}</h4>
-        <span class="fw-bold">{{ profile.xp }} XP</span>
+<div class="row mb-4">
+    <div class="col-md-4 mb-3">
+        <div class="card-box text-center h-100">
+            <h4 class="mb-1">{{ user.username }} <span class="coins">🪙 {{ profile.coins }}</span></h4>
+            <p class="text-muted mb-3">{{ profile.title }}</p>
+            <div class="avatar-circle">🧙</div>
+        </div>
     </div>
-    <div class="progress mt-2">
-        <div class="progress-bar" style="width: {{ profile.level_progress }}%"></div>
+
+    <div class="col-md-8 mb-3">
+        <div class="card-box h-100 d-flex flex-column justify-content-between">
+            <div>
+                {% if profile.next_title %}
+                    <p class="text-muted mb-1">Следующий титул:</p>
+                    <h5>{{ profile.next_title }} — с {{ profile.next_title_level }} уровня</h5>
+                {% else %}
+                    <h5>👑 У тебя максимальный титул!</h5>
+                {% endif %}
+            </div>
+
+            <div class="mt-4">
+                <div class="d-flex justify-content-between">
+                    <b>Уровень {{ profile.level }}</b>
+                    <span>{{ profile.xp }} XP</span>
+                </div>
+                <div class="progress mt-1">
+                    <div class="progress-bar" style="width: {{ profile.level_progress }}%"></div>
+                </div>
+                <small class="text-muted">{{ profile.level_progress }} / 100 XP до следующего уровня</small>
+            </div>
+        </div>
     </div>
-    <p class="text-muted mt-2">{{ profile.level_progress }} / 100 XP до следующего уровня</p>
 </div>
 
 <div class="row">

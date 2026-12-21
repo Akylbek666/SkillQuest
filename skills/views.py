@@ -101,6 +101,8 @@ def task_toggle(request, pk):
     if request.method == 'POST':
         profile, created = Profile.objects.get_or_create(user=request.user)
         old_level = profile.level()
+        old_title = profile.title()
+        old_coins = profile.coins()
 
         if task.is_completed:
             task.uncomplete()
@@ -116,5 +118,17 @@ def task_toggle(request, pk):
         profile.refresh_from_db()
         if profile.level() > old_level:
             messages.success(request, f'🎉 Новый уровень: {profile.level()}!')
+
+
+        coins_diff = profile.coins() - old_coins
+        if coins_diff > 0:
+            messages.success(request, f'🪙 +{coins_diff} монет')
+        elif coins_diff < 0:
+            messages.info(request, f'🪙 {coins_diff} монет')
+
+            
+        if profile.title() != old_title:
+            messages.success(request, f'🎖 Новый титул: {profile.title()}')
+
 
     return redirect('goal_detail', pk=task.goal.pk)

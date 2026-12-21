@@ -5,6 +5,23 @@ from django.dispatch import receiver
 
 # Create your models here.
 
+TITLES = [
+    '🌱 Новичок',
+    '📘 Ученик',
+    '🧭 Искатель',
+    '⭐ Знаток',
+    '⚒️ Мастер',
+    '🔥 Эксперт',
+    '💎 Профи',
+    '🦅 Наставник',
+    '🏆 Чемпион',
+    '⚡ Герой',
+    '👑 Легенда',
+]
+
+
+
+
 class Profile(models.Model):
     user = models.OneToOneField(
         User,
@@ -27,6 +44,25 @@ class Profile(models.Model):
 
     def level_progress(self):
         return self.xp % 100
+
+    def title(self):
+        index = self.level() // 5
+        if index >= len(TITLES):
+            index = len(TITLES) - 1
+        return TITLES[index]
+
+    def next_title(self):
+        index = self.level() // 5 + 1
+        if index >= len(TITLES):
+            return None
+        return TITLES[index]
+
+    def next_title_level(self):
+        return (self.level() // 5 + 1) * 5
+
+    def coins(self):
+        earned = self.xp // 2 + (self.level() - 1) * 10
+        return earned
 
 
 @receiver(post_save, sender=User)
