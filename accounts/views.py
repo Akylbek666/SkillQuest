@@ -1,3 +1,4 @@
+from skills.models import Skill, Task, Goal
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
 from django.contrib.auth import login
@@ -9,8 +10,19 @@ from .models import Profile, Item, UserItem, AVATAR_CHOICES
 
 # Create your views here.
 
+
 def home(request):
-    return render(request, 'home.html')
+    if request.user.is_authenticated:
+        profile, created = Profile.objects.get_or_create(user=request.user)
+        goals = Goal.objects.filter(skill__user=request.user, status='active')[:3]
+        return render(request, 'home_user.html', {'profile': profile, 'goals': goals})
+
+    demo_look = {
+        'base': 'm', 'head': 'crown', 'glasses': 'sun', 'face': '',
+        'top': 'jacket', 'bottom': 'jeans', 'shoes': 'sneakers',
+        'costume': '', 'pet': 'cat',
+    }
+    return render(request, 'home.html', {'demo_look': demo_look})
 
 
 def register(request):
@@ -19,7 +31,7 @@ def register(request):
         if form.is_valid():
             user = form.save()
             login(request, user)
-            return redirect('dashboard')
+            return redirect('home')
     else:
         form = UserCreationForm()
     return render(request, 'registration/register.html', {'form': form})

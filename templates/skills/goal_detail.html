@@ -4,7 +4,16 @@
 <a href="{% url 'skill_detail' goal.skill.pk %}">← {{ goal.skill.name }}</a>
 
 <div class="card-box mt-3 mb-4">
-    <h2>{{ goal.title }}</h2>
+    <div class="d-flex justify-content-between align-items-start">
+        <h2>{{ goal.title }}</h2>
+        <div class="d-flex gap-2">
+            <a href="{% url 'goal_edit' goal.pk %}" class="btn btn-outline-secondary btn-sm">Изменить</a>
+            <form method="post" action="{% url 'goal_delete' goal.pk %}" onsubmit="return confirm('Удалить цель и все её задания?')">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-outline-danger btn-sm">Удалить</button>
+            </form>
+        </div>
+    </div>
     <p class="text-muted">
         {{ goal.get_status_display }}
         {% if goal.deadline %} · до {{ goal.deadline }}{% endif %}
@@ -27,14 +36,20 @@
             {% endif %}
             <span class="text-muted">· {{ task.xp_reward }} XP</span>
         </div>
-        <form method="post" action="{% url 'task_toggle' task.pk %}">
-            {% csrf_token %}
-            {% if task.is_completed %}
-                <button type="submit" class="btn btn-outline-secondary btn-sm">Отменить</button>
-            {% else %}
-                <button type="submit" class="btn btn-success btn-sm">Выполнить</button>
-            {% endif %}
-        </form>
+        <div class="d-flex gap-2">
+            <form method="post" action="{% url 'task_toggle' task.pk %}">
+                {% csrf_token %}
+                {% if task.is_completed %}
+                    <button type="submit" class="btn btn-outline-secondary btn-sm">Отменить</button>
+                {% else %}
+                    <button type="submit" class="btn btn-success btn-sm">Выполнить</button>
+                {% endif %}
+            </form>
+            <form method="post" action="{% url 'task_delete' task.pk %}" onsubmit="return confirm('Удалить задание?')">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-outline-danger btn-sm"><i class="bi bi-trash"></i></button>
+            </form>
+        </div>
     </div>
 {% empty %}
     <p class="text-muted">Заданий пока нет.</p>

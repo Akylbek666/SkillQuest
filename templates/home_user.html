@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="hero row align-items-center">
+    <div class="col-md-7">
+        <span class="badge-game">{{ profile.title }}</span>
+        <h1 class="hero-title mt-3">С возвращением, {{ user.username }}! 👋</h1>
+        <p class="lead text-muted mt-3">
+            Уровень {{ profile.level }} · {{ profile.xp }} XP · 🪙 {{ profile.coins }}
+        </p>
+        <div class="progress mt-2" style="max-width: 420px;">
+            <div class="progress-bar" style="width: {{ profile.level_progress }}%"></div>
+        </div>
+        <small class="text-muted">{{ profile.level_progress }} / 100 XP до следующего уровня</small>
+
+        <div class="mt-4">
+            <a href="{% url 'skill_list' %}" class="btn btn-primary btn-lg me-2">Мои навыки</a>
+            <a href="{% url 'dashboard' %}" class="btn btn-outline-secondary btn-lg">Кабинет</a>
+        </div>
+    </div>
+    <div class="col-md-5 text-center">
+        <div class="hero-character">
+            {% include 'character.html' with look=profile.look %}
+        </div>
+    </div>
+</div>
+
+<h3 class="mt-5 mb-3">Продолжить</h3>
+{% for goal in goals %}
+    <div class="card-box mb-2">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <h5 class="mb-1"><a href="{% url 'goal_detail' goal.pk %}">{{ goal.title }}</a></h5>
+                <p class="text-muted mb-0">{{ goal.skill.name }} · {{ goal.done_count }} из {{ goal.total_count }} заданий</p>
+            </div>
+            <a href="{% url 'goal_detail' goal.pk %}" class="btn btn-outline-primary btn-sm">Открыть</a>
+        </div>
+        <div class="progress mt-2" style="height: 6px;">
+            <div class="progress-bar bg-success" style="width: {{ goal.progress }}%"></div>
+        </div>
+    </div>
+{% empty %}
+    <div class="card-box text-center py-4">
+        <p class="text-muted">Активных целей пока нет.</p>
+        <a href="{% url 'skill_list' %}" class="btn btn-primary">Создать навык и цель</a>
+    </div>
+{% endfor %}
+{% endblock %}

@@ -132,3 +132,40 @@ def task_toggle(request, pk):
 
 
     return redirect('goal_detail', pk=task.goal.pk)
+
+
+
+@login_required
+def goal_edit(request, pk):
+    goal = get_object_or_404(Goal, pk=pk, skill__user=request.user)
+    if request.method == 'POST':
+        form = GoalForm(request.POST, instance=goal)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Цель изменена')
+            return redirect('goal_detail', pk=goal.pk)
+    else:
+        form = GoalForm(instance=goal)
+    return render(request, 'skills/skill_form.html', {'form': form, 'title': 'Изменить цель'})
+
+
+
+@login_required
+def goal_delete(request, pk):
+    goal = get_object_or_404(Goal, pk=pk, skill__user=request.user)
+    skill = goal.skill
+    if request.method == 'POST':
+        goal.delete()
+        messages.info(request, 'Цель удалена')
+    return redirect('skill_detail', pk=skill.pk)
+
+
+@login_required
+def task_delete(request, pk):
+    task = get_object_or_404(Task, pk=pk, goal__skill__user=request.user)
+    goal = task.goal
+    if request.method == 'POST':
+        task.delete()
+        goal.update_status()
+        messages.info(request, 'Задание удалено')
+    return redirect('goal_detail', pk=goal.pk)
